@@ -73,23 +73,30 @@ d.text((W // 2, 34), "THE WORLD TODAY", font=font(SERIF_B, 54), fill=INK, anchor
 d.text((W // 2, 96), "ONE DAY, ONE PAGE", font=font(SANS_B, 12), fill=MUTED, anchor="ma")
 d.line([(28, 116), (W - 28, 116)], fill=INK, width=3)
 d.line([(28, 122), (W - 28, 122)], fill=INK, width=1)
+d.text((W // 2, 128), "F-16 DOWN OVER HORMUZ  •  REKO DIQ SIEGE  •  RIYADH INTERCEPT  •  SAN ANTONIO  •  GAZA FLOODS  •  WALTZ  •  GUKESH",
+       font=font(SANS_B, 11), fill=MUTED, anchor="ma")
 
 # ================================================================ LEAD STORY
-LX, LY, LW, LH = 28, 132, 968, 336
+LX, LY, LW, LH = 28, 140, 968, 328
 d.rectangle([LX, LY, LX + LW, LY + LH], fill=CARD_BG, outline=INK, width=2)
 # --- illustration: jet over the strait at dusk (left 520x332)
 ix, iy, iw, ih = LX + 2, LY + 2, 520, LH - 4
 sky(d, (ix, iy, ix + iw, iy + ih), (232, 122, 62), (58, 48, 92))
 # sun
 d.ellipse([ix + 400, iy + 26, ix + 470, iy + 96], fill=(255, 214, 130))
+# dusk clouds
+for cx, cy, cw in [(ix + 40, iy + 44, 110), (ix + 300, iy + 58, 80), (ix + 180, iy + 24, 70)]:
+    d.ellipse([cx, cy, cx + cw, cy + 14], fill=(250, 205, 175))
+    d.ellipse([cx + 14, cy - 7, cx + cw - 14, cy + 9], fill=(250, 205, 175))
 # distant headland
 d.polygon([(ix, iy + 210), (ix + 130, iy + 150), (ix + 260, iy + 210)], fill=(74, 52, 84))
 d.polygon([(ix + 300, iy + 210), (ix + 430, iy + 165), (ix + iw, iy + 210)], fill=(64, 46, 78))
 # sea
 d.rectangle([ix, iy + 210, ix + iw, iy + ih], fill=(38, 74, 110))
-for k in range(6):
-    yy = iy + 226 + k * 14
+for k in range(7):
+    yy = iy + 222 + k * 14
     d.line([(ix + 12 + (k % 2) * 40, yy), (ix + 120 + (k % 2) * 60, yy)], fill=(96, 140, 175), width=2)
+    d.line([(ix + 300 + ((k + 1) % 2) * 30, yy), (ix + 380 + ((k + 1) % 2) * 40, yy)], fill=(96, 140, 175), width=2)
 # jet silhouette, banking down with smoke trail (nose to the right)
 d.polygon([(ix + 128, iy + 118), (ix + 258, iy + 100), (ix + 292, iy + 108),
            (ix + 258, iy + 118), (ix + 132, iy + 130)], fill=(16, 16, 20))
@@ -134,17 +141,17 @@ d.text((tx, LY + LH - 24), "Source: Associated Press  •  6 December 2026",
 # ================================================================ SMALL CARDS
 def card(x, y, w, h, kicker, headline, body, source, scene):
     d.rectangle([x, y, x + w, y + h], fill=CARD_BG, outline=INK, width=2)
-    scene(x + 2, y + 2, w - 4, 76)
-    d.text((x + 12, y + 86), kicker, font=font(SANS_B, 12), fill=RED)
-    hy = draw_wrapped(d, x + 12, y + 104, headline, font(SERIF_B, 20), w - 24, leading=23)
-    bf = font(SERIF, 12.5)
-    max_lines = max(1, int(((y + h - 30) - (hy + 4)) // 15))
+    scene(x + 2, y + 2, w - 4, 64)
+    d.text((x + 12, y + 72), kicker, font=font(SANS_B, 12), fill=RED)
+    hy = draw_wrapped(d, x + 12, y + 90, headline, font(SERIF_B, 21), w - 24, leading=24)
+    bf = font(SERIF, 13)
+    max_lines = max(1, int(((y + h - 28) - (hy + 4)) // 16))
     lines = wrap(d, body, bf, w - 24)[:max_lines]
     yy = hy + 4
     for line in lines:
         d.text((x + 12, yy), line, font=bf, fill=INK)
-        yy += 15
-    d.text((x + 12, y + h - 22), source, font=font(SANS_B, 11.5), fill=MUTED)
+        yy += 16
+    d.text((x + 12, y + h - 20), source, font=font(SANS_B, 11.5), fill=MUTED)
 
 
 def scene_mine(x, y, w, h):
@@ -181,33 +188,36 @@ def scene_riyadh(x, y, w, h):
 
 def scene_texas(x, y, w, h):
     sky(d, (x, y, x + w, y + h), (196, 214, 228), (150, 170, 190))
-    d.rectangle([x, y + 52, x + w, y + h], fill=(120, 118, 110))
-    d.rectangle([x + 18, y + 22, x + 120, y + 58], fill=(168, 158, 140))
-    d.rectangle([x + 140, y + 12, x + 210, y + 58], fill=(150, 140, 124))
-    d.rectangle([x + 228, y + 28, x + w - 14, y + 58], fill=(176, 166, 148))
+    d.rectangle([x, y + h - 18, x + w, y + h], fill=(120, 118, 110))
+    d.rectangle([x + 18, y + 14, x + 120, y + h - 18], fill=(168, 158, 140))
+    d.rectangle([x + 140, y + 6, x + 210, y + h - 18], fill=(150, 140, 124))
+    d.rectangle([x + 228, y + 18, x + w - 14, y + h - 18], fill=(176, 166, 148))
     # police car (white, dark windows, light bar)
-    d.rectangle([x + 90, y + 56, x + 220, y + 72], fill=(240, 240, 238))
-    d.rectangle([x + 112, y + 46, x + 188, y + 58], fill=(200, 214, 224))
-    d.rectangle([x + 112, y + 46, x + 148, y + 58], fill=(40, 50, 66))
-    d.rectangle([x + 156, y + 46, x + 188, y + 58], fill=(40, 50, 66))
-    d.ellipse([x + 104, y + 68, x + 122, y + 78], fill=(16, 16, 16))
-    d.ellipse([x + 184, y + 68, x + 202, y + 78], fill=(16, 16, 16))
-    d.rectangle([x + 136, y + 40, x + 152, y + 46], fill=RED)
-    d.rectangle([x + 156, y + 40, x + 172, y + 46], fill=(40, 90, 220))
+    d.rectangle([x + 90, y + h - 20, x + 220, y + h - 6], fill=(240, 240, 238))
+    d.rectangle([x + 112, y + h - 28, x + 188, y + h - 20], fill=(200, 214, 224))
+    d.rectangle([x + 112, y + h - 28, x + 148, y + h - 20], fill=(40, 50, 66))
+    d.rectangle([x + 156, y + h - 28, x + 188, y + h - 20], fill=(40, 50, 66))
+    d.ellipse([x + 104, y + h - 8, x + 122, y + h - 1], fill=(16, 16, 16))
+    d.ellipse([x + 184, y + h - 8, x + 202, y + h - 1], fill=(16, 16, 16))
+    d.rectangle([x + 136, y + h - 33, x + 152, y + h - 28], fill=RED)
+    d.rectangle([x + 156, y + h - 33, x + 172, y + h - 28], fill=(40, 90, 220))
 
 
 def scene_gaza(x, y, w, h):
     sky(d, (x, y, x + w, y + h), (120, 134, 150), (80, 92, 110))
-    d.rectangle([x, y + 58, x + w, y + h], fill=(96, 96, 84))
+    d.rectangle([x, y + h - 14, x + w, y + h], fill=(96, 96, 84))
+    # back row of smaller tents
+    for tx0, tw in [(x + 60, 60), (x + 170, 64)]:
+        d.polygon([(tx0, y + h - 30), (tx0 + tw // 2, y + h - 52), (tx0 + tw, y + h - 30)], fill=(200, 194, 172))
     # tents
     for tx0, tw in [(x + 12, 84), (x + 108, 96), (x + 216, 80)]:
-        d.polygon([(tx0, y + 60), (tx0 + tw // 2, y + 22), (tx0 + tw, y + 60)], fill=(226, 220, 200))
-        d.line([(tx0 + tw // 2, y + 22), (tx0 + tw // 2, y + 60)], fill=(160, 152, 132), width=2)
+        d.polygon([(tx0, y + h - 12), (tx0 + tw // 2, y + h - 42), (tx0 + tw, y + h - 12)], fill=(226, 220, 200))
+        d.line([(tx0 + tw // 2, y + h - 42), (tx0 + tw // 2, y + h - 12)], fill=(160, 152, 132), width=2)
     # rain streaks
     for rx in range(x + 8, x + w - 4, 18):
-        d.line([(rx, y + 4), (rx - 5, y + 18)], fill=(210, 220, 230), width=2)
+        d.line([(rx, y + 4), (rx - 5, y + 16)], fill=(210, 220, 230), width=2)
     # puddle
-    d.ellipse([x + 40, y + 66, x + w - 40, y + 80], fill=(70, 96, 122))
+    d.ellipse([x + 40, y + h - 10, x + w - 40, y + h - 2], fill=(70, 96, 122))
 
 
 def scene_whitehouse(x, y, w, h):
@@ -227,29 +237,51 @@ def scene_whitehouse(x, y, w, h):
 
 
 def scene_chess(x, y, w, h):
-    sq = w // 8
-    for r in range(2):
-        for c in range(8):
+    # felt table + a 4x4 corner of the board, big enough to read as chess
+    d.rectangle([x, y, x + w, y + h], fill=(38, 74, 58))
+    sq = 16
+    bx = x + (w - 4 * sq) // 2
+    by = y + (h - 4 * sq) // 2
+    for r in range(4):
+        for c in range(4):
             col = (240, 232, 214) if (r + c) % 2 == 0 else (52, 52, 58)
-            d.rectangle([x + c * sq, y + r * (h // 2), x + (c + 1) * sq, y + (r + 1) * (h // 2)], fill=col)
+            d.rectangle([bx + c * sq, by + r * sq, bx + (c + 1) * sq, by + (r + 1) * sq], fill=col)
+    d.rectangle([bx - 2, by - 2, bx + 4 * sq + 2, by + 4 * sq + 2], outline=(20, 30, 24), width=2)
 
     def pawn(cx, cy, fill, outline):
-        d.ellipse([cx - 8, cy - 16, cx + 8, cy - 2], fill=fill, outline=outline, width=2)
-        d.polygon([(cx - 12, cy + 12), (cx - 5, cy - 4), (cx + 5, cy - 4), (cx + 12, cy + 12)],
+        d.ellipse([cx - 4, cy - 9, cx + 4, cy - 2], fill=fill, outline=outline, width=1)
+        d.polygon([(cx - 6, cy + 7), (cx - 2, cy - 2), (cx + 2, cy - 2), (cx + 6, cy + 7)],
                   fill=fill, outline=outline)
-    pawn(x + 2 * sq + sq // 2, y + h // 4 + 4, (250, 248, 240), (30, 30, 30))
-    pawn(x + 5 * sq + sq // 2, y + 3 * h // 4 + 4, (20, 20, 24), (200, 200, 200))
+
+    def rook(cx, cy, fill, outline):
+        d.rectangle([cx - 6, cy - 6, cx + 6, cy + 7], fill=fill, outline=outline, width=1)
+        d.rectangle([cx - 6, cy - 9, cx - 3, cy - 6], fill=fill)
+        d.rectangle([cx - 2, cy - 9, cx + 2, cy - 6], fill=fill)
+        d.rectangle([cx + 3, cy - 9, cx + 6, cy - 6], fill=fill)
+
+    def king(cx, cy, fill, outline):
+        d.ellipse([cx - 4, cy - 8, cx + 4, cy - 1], fill=fill, outline=outline, width=1)
+        d.polygon([(cx - 6, cy + 7), (cx - 2, cy - 2), (cx + 2, cy - 2), (cx + 6, cy + 7)],
+                  fill=fill, outline=outline)
+        d.line([(cx, cy - 13), (cx, cy - 8)], fill=fill, width=2)
+        d.line([(cx - 3, cy - 11), (cx + 3, cy - 11)], fill=fill, width=2)
+    WHT, BLK = (250, 248, 240), (20, 20, 24)
+    pawn(bx + 1 * sq + 8, by + 1 * sq + 8, WHT, (30, 30, 30))
+    rook(bx + 0 * sq + 8, by + 3 * sq + 8, WHT, (30, 30, 30))
+    king(bx + 2 * sq + 8, by + 0 * sq + 8, WHT, (30, 30, 30))
+    pawn(bx + 3 * sq + 8, by + 2 * sq + 8, BLK, (200, 200, 200))
+    pawn(bx + 2 * sq + 8, by + 3 * sq + 8, BLK, (200, 200, 200))
 
 
-ROW_Y1, ROW_Y2 = 480, 728
-CARD_H = 240
+ROW_Y1, ROW_Y2 = 480, 716
+CARD_H = 228
 CW = 312
 GAP = 16
 X0 = 28
 cards_row1 = [
     ("PAKISTAN", "Gunmen storm mine camp; foreign hostages seized",
      "Militants attacked the Reko Diq copper-gold mine in Balochistan early Saturday, "
-     "killing five. About two dozen hostages are still held, including two Australians.",
+     "killing five. Two dozen hostages are still held, two of them Australian.",
      "Source: Associated Press  •  6 Dec 2026", scene_mine),
     ("MIDDLE EAST", "Saudi defences down Houthi missile aimed at Riyadh",
      "The Saudi-led coalition said it intercepted a Houthi ballistic missile and a "
@@ -279,12 +311,20 @@ for i, c in enumerate(cards_row1):
 for i, c in enumerate(cards_row2):
     card(X0 + i * (CW + GAP), ROW_Y2, CW, CARD_H, *c)
 
+# ---------------------------------------------------------------- in brief
+d.line([(28, 952), (W - 28, 952)], fill=INK, width=1)
+d.text((28, 958), "IN BRIEF", font=font(SANS_B, 11), fill=RED)
+d.text((108, 958), "KYIV: Russian strikes kill at least 15 in two days; German embassy damaged — Associated Press",
+       font=font(SANS, 11), fill=INK)
+d.text((28, 971), "FORT HOOD: Army executes Nidal Hasan by firing squad, first military execution since 1961 — AP  •  THE GAMBIA: Barrow seeks a third term — Reuters",
+       font=font(SANS, 11), fill=INK)
+
 # ---------------------------------------------------------------- footer
-d.line([(28, 978), (W - 28, 978)], fill=INK, width=1)
-d.text((28, 986),
+d.line([(28, 988), (W - 28, 988)], fill=INK, width=1)
+d.text((28, 994),
        "All stories reported on Sunday 6 December 2026.  •  THE WORLD TODAY — one day, one page.",
-       font=font(SANS, 13), fill=MUTED)
-d.text((W - 28, 986), "END OF EDITION", font=font(SANS_B, 13), fill=MUTED, anchor="ra")
+       font=font(SANS, 12), fill=MUTED)
+d.text((W - 28, 994), "END OF EDITION", font=font(SANS_B, 12), fill=MUTED, anchor="ra")
 d.rectangle([0, H - 14, W, H], fill=INK)
 
 img.save("assets/entry.png", optimize=True)
